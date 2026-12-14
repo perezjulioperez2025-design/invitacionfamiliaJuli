@@ -200,7 +200,6 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
 <section><div class="card">
   <div class="ic">👗</div><h2>Dress code</h2>
   <p><strong>Semiformal</strong></p>
-  <p>Colores restringidos: Blanco y azul</p>
   <button type="button" class="btn" onclick="document.getElementById('dlg').showModal()">Ejemplos</button>
 </div></section>
 
@@ -219,13 +218,14 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
 </div></section>
 
 
+
+
+
 <section><div class="card">
   <div class="ic">💳</div><h2>Colectivo</h2>
   <p>Cuenta Prex</p>
   <p>25075904</p>
-  <button onclick="copiarNumero(this)" style="padding: 10px 15px; cursor: pointer; font-size: 16px;">
-  Copiar
-</button>
+  <a class="btn" href="#" onclick="event.preventDefault(); copiarNumero(this);">💳 Copiar número</a>
 </div></section>
   
 <section>
@@ -407,7 +407,7 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
   };
 
 
-   function copiarNumero(boton) {
+  function copiarNumero(boton) {
     navigator.clipboard.writeText("25075904").then(() => {
       const textoOriginal = boton.innerText;
       boton.innerText = "✅ ¡Copiado!";
@@ -415,8 +415,7 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
         boton.innerText = textoOriginal;
       }, 2000);
     });
-  }
- 
+  } 
 
 
 </script>
