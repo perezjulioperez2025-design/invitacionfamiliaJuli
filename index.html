@@ -211,16 +211,6 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
   <p>🩴 🩳 👙</p>
 </div></section>
 
-<section>
-  <div class="card">
-    <div class="ic">🎶</div>
-    <h2>Playlist</h2>
-    <p>Sugerí las canciones que no pueden faltar!</p>
-    <a href="https://tally.so/r/7XW7Ra" target="_blank" rel="noopener" class="btn">
-      Sugerir una canción 🎵
-    </a>
-  </div>
-</section>
 
 <section><div class="card">
   <div class="ic">💌</div><h2>Confirmá tu asistencia</h2>
@@ -228,6 +218,16 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
   <a class="btn" href="https://wa.me/59891897987?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20los%2015%20de%20Julia" target="_blank" rel="noopener">Confirmar</a>
 </div></section>
 
+
+<section><div class="card">
+  <div class="ic">💳</div><h2>Colectivo</h2>
+  <p>Cuenta Prex</p>
+  <p>25075904</p>
+  <button onclick="copiarNumero(this)" style="padding: 10px 15px; cursor: pointer; font-size: 16px;">
+  Copiar
+</button>
+</div></section>
+  
 <section>
   <h2>Mis momentos</h2>
 
@@ -406,6 +406,17 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
     }
   };
 
+
+   function copiarNumero(boton) {
+    navigator.clipboard.writeText("25075904").then(() => {
+      const textoOriginal = boton.innerText;
+      boton.innerText = "✅ ¡Copiado!";
+      setTimeout(() => {
+        boton.innerText = textoOriginal;
+      }, 2000);
+    });
+  }
+ 
 
 
 </script>
