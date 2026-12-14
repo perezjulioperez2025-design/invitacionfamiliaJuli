@@ -208,8 +208,13 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
   <div class="ic">👗</div><h2>Dress code</h2>
   <p><strong>Semiformal</strong></p>
   <p>Colores restringidos: Blanco y azul</p>
+  <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:6px;">
+    <button type="button" class="btn" onclick="verVestimenta('./img/CodigoVestimentaMujer.png', 'Ideas · Mujeres 👗')">Ejemplos Mujeres</button>
+    <button type="button" class="btn alt" onclick="verVestimenta('./img/CodigoVestimentaHombre.png', 'Ideas · Hombres 👔')">Ejemplos Hombres</button>
+  </div>
 </div></section>
 
+  
 <section><div class="card">
   <div class="ic">🌊</div><h2>Piscina</h2>
   <p>El salón cuenta con piscina, no olvides traer chancletas, toalla y ropa para cambiarte para poder aprovecharla!</p>
@@ -261,7 +266,11 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
 <footer> ¡Vení, no faltes! </footer>
 
 <dialog id="dlg">
-  <h2>Ideas semiformal 👗</h2>
+  <h2 id="dlgTitulo">Ideas semiformal</h2>
+  <img id="dlgImg" src="" alt="Ejemplo de vestimenta" style="width:100%; border-radius:14px; display:block; margin:12px auto;">
+  <div class="cl">
+    <button type="button" class="btn" onclick="document.getElementById('dlg').close()">Cerrar</button>
+  </div>
 </dialog>
 
 <script>
@@ -385,6 +394,19 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
   }
 
 })();
+
+
+  // MODAL DE VESTIMENTA
+  window.verVestimenta = function(rutaImg, titulo) {
+    var dlg = document.getElementById('dlg');
+    var img = document.getElementById('dlgImg');
+    var tit = document.getElementById('dlgTitulo');
+    if (dlg && img && tit) {
+      tit.textContent = titulo;
+      img.src = rutaImg;
+      dlg.showModal();
+    }
+  };
 </script>
 
 </body>
